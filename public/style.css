@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;500;700&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #141414;
+    color: #ffffff;
+    margin: 0;
+    padding: 2vh 5vw;
+    text-align: center;
+}
+
+h1, h2, h3, h4 { margin: 10px 0; font-weight: 500; }
+h1 { 
+    color: #E50914; 
+    font-weight: 700; 
+    font-size: 3.5rem; 
+    text-transform: uppercase; 
+    letter-spacing: 4px;
+    margin-bottom: 0;
+}
+p { color: #888; font-size: 1.1rem; }
+
+/* SPA Transitions */
+.view { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+.view.active { display: block; opacity: 1; }
+.hidden { display: none !important; }
+
+/* Inputs & Buttons */
+input {
+    background-color: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 14px 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin: 10px 5px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+input:focus { border-color: #E50914; }
+
+button {
+    background-color: #E50914;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s, transform 0.1s;
+}
+button:hover { background-color: #f40612; }
+button:active { transform: scale(0.98); }
+
+hr { border: none; height: 1px; background-color: #333; margin: 30px auto; max-width: 500px; }
+
+/* Host Settings */
+.settings-group {
+    margin: 15px auto 25px auto;
+    max-width: 400px;
+    text-align: left;
+    background: #181818;
+    padding: 15px 20px;
+    border-radius: 4px;
+    border-left: 4px solid #E50914;
+}
+.settings-group label {
+    display: block;
+    color: #888;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.settings-group input[type="number"] {
+    width: 100%;
+    margin: 8px 0 10px 0;
+    box-sizing: border-box;
+    font-size: 1.2rem;
+}
+
+/* Lists */
+ul { list-style: none; padding: 0; max-width: 400px; margin: 0 auto; }
+li { 
+    background: #181818; 
+    margin: 8px 0; 
+    padding: 15px; 
+    border-radius: 4px; 
+    font-size: 1.2rem; 
+    border-left: 4px solid #E50914;
+    text-align: left;
+}
+
+/* Game UI Elements */
+#role-display { 
+    color: #E50914; 
+    font-size: 1.5rem; 
+    text-transform: uppercase; 
+    letter-spacing: 2px;
+}
+
+.button-grid { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 12px; 
+    margin: 20px auto; 
+    max-width: 800px; 
+}
+
+/* Chat Layout */
+.chat-section { 
+    display: flex; 
+    justify-content: center; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    margin-bottom: 20px; 
+}
+.chat-wrapper { flex: 1; min-width: 300px; max-width: 450px; }
+
+.chat-container {
+    height: 250px;
+    overflow-y: auto;
+    text-align: left;
+    padding: 15px;
+    background-color: #000;
+    border: 1px solid #333;
+    border-radius: 4px;
+}
+.mafia-chat { border-color: #E50914; box-shadow: 0 0 10px rgba(229, 9, 20, 0.15); }
+
+.chat-container div { margin-bottom: 8px; font-size: 0.95rem; line-height: 1.4; color: #ccc;}
+.chat-container strong { color: #fff; }
+
+.chat-inputs { display: flex; justify-content: center; gap: 10px; }
+.chat-inputs input { flex-grow: 1; max-width: 500px; margin: 0; }
+.chat-inputs button { margin: 0; }

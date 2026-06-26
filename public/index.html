@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mafia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="landing-screen" class="view active">
+        <h1>MAFIA</h1>
+        <p>survival the night.</p>
+        <br>
+        <input type="text" id="playerName" placeholder="Enter your alias" autocomplete="off" required>
+        
+        <div class="settings-group">
+            <label for="nightTime">Night Phase (Seconds):</label>
+            <input type="number" id="nightTime" value="30" min="10" max="120">
+            
+            <label for="dayTime">Day Phase (Seconds):</label>
+            <input type="number" id="dayTime" value="60" min="20" max="300">
+        </div>
+
+        <div class="actions">
+            <button id="btn-create">Create Game</button>
+            <hr>
+            <input type="text" id="roomCodeInput" placeholder="Room Code" autocomplete="off" style="text-transform: uppercase;">
+            <button id="btn-join">Join Game</button>
+        </div>
+    </section>
+
+    <section id="lobby-screen" class="view">
+        <h2>ROOM: <span id="display-room-code" style="color: #E50914;"></span></h2>
+        <div class="player-list-container">
+            <h3>Operatives (<span id="player-count">0</span>)</h3>
+            <ul id="player-list"></ul>
+        </div>
+        <br>
+        <button id="btn-start" class="hidden">start Game</button>
+    </section>
+
+    <section id="game-screen" class="view">
+        <div class="game-header">
+            <h3 id="role-display"></h3>
+            <h2 id="narration"></h2>
+            <h3 style="color: #888;">Time Remaining: <span id="timer" style="color: white;"></span></h3>
+        </div>
+        
+        <div id="action-panel" class="button-grid"></div>
+        <hr>
+        
+        <div class="chat-section">
+            <div class="chat-wrapper">
+                <h4 style="color: #888;">public (Day Only)</h4>
+                <div id="chat-box" class="chat-container"></div>
+            </div>
+            
+            <div id="mafia-chat-container" class="chat-wrapper hidden">
+                <h4 style="color: #E50914;">private (Night Only)</h4>
+                <div id="mafia-chat-box" class="chat-container mafia-chat"></div>
+            </div>
+        </div>
+
+        <div class="chat-inputs">
+            <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off">
+            <button id="btn-send-chat">Send</button>
+        </div>
+    </section>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
